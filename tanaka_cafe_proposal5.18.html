@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>田中様 カフェ・広場プロジェクト 提案書｜木村工務店</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1a17;
+  --paper: #f7f3ed;
+  --warm: #faf8f4;
+  --forest: #3d5c3a;
+  --forest-light: #6b8f67;
+  --forest-pale: #e4ede3;
+  --earth: #8b6914;
+  --earth-light: #c9a84c;
+  --earth-pale: #f5eddb;
+  --rust: #a0442a;
+  --rust-pale: #f0e0da;
+  --steel: #4a6272;
+  --steel-pale: #dde6ec;
+  --mid: #7a7168;
+  --border: #d8d0c4;
+  --shadow: rgba(28,26,23,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+/* COVER */
+.cover {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 64px 48px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(61,92,58,.2);
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  top: -40px; left: 200px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(201,168,76,.08);
+}
+.cover-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  letter-spacing: .3em;
+  color: var(--earth-light);
+  margin-bottom: 20px;
+}
+.cover-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.cover-sub {
+  font-size: 14px;
+  color: rgba(247,243,237,.6);
+  margin-bottom: 32px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+}
+.cover-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cover-meta-label { color: var(--earth-light); font-size: 11px; letter-spacing: .15em; }
+.cover-meta-value { font-weight: 400; }
+
+/* NAV TABS */
+.nav-tabs {
+  display: flex;
+  background: var(--ink);
+  border-bottom: 2px solid var(--forest);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  padding: 14px 24px;
+  font-size: 13px;
+  color: rgba(247,243,237,.5);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+.nav-tab:hover { color: var(--paper); }
+.nav-tab.active { color: var(--earth-light); border-bottom-color: var(--earth-light); }
+
+/* MAIN */
+main { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+
+.section-page { display: none; }
+.section-page.active { display: block; }
+
+/* SECTION TITLE */
+.page-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+.page-sub { font-size: 13px; color: var(--mid); margin-bottom: 36px; }
+
+/* CARDS */
+.card {
+  background: var(--warm);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.card-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-title-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.icon-forest { background: var(--forest-pale); }
+.icon-earth { background: var(--earth-pale); }
+.icon-rust { background: var(--rust-pale); }
+.icon-steel { background: var(--steel-pale); }
+
+/* PLAN CARDS - 3 OPTIONS */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+@media(max-width:700px) { .plan-grid { grid-template-columns: 1fr; } }
+
+.plan-card {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all .3s;
+  cursor: pointer;
+  background: white;
+}
+.plan-card:hover { border-color: var(--forest); box-shadow: 0 4px 20px var(--shadow); }
+.plan-card.recommended { border-color: var(--forest); }
+
+.plan-card-header {
+  padding: 18px 20px 14px;
+  background: var(--forest-pale);
+  position: relative;
+}
+.plan-card.plan-b .plan-card-header { background: var(--earth-pale); }
+.plan-card.plan-c .plan-card-header { background: var(--steel-pale); }
+
+.plan-badge {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--forest);
+  color: white;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 100px;
+  letter-spacing: .1em;
+}
+.plan-card.plan-b .plan-badge { background: var(--earth); }
+.plan-card.plan-c .plan-badge { background: var(--steel); }
+
+.plan-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: var(--forest);
+  margin-bottom: 4px;
+}
+.plan-card.plan-b .plan-name { color: var(--earth); }
+.plan-card.plan-c .plan-name { color: var(--steel); }
+
+.plan-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px;
+  font-weight: 400;
+}
+.plan-body { padding: 18px 20px; }
+.plan-spec {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.plan-spec:last-child { border: none; }
+.plan-spec-label { color: var(--mid); }
+.plan-spec-value { font-weight: 400; color: var(--ink); }
+.plan-cost {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--forest-pale);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.plan-card.plan-b .plan-cost { background: var(--earth-pale); }
+.plan-card.plan-c .plan-cost { background: var(--steel-pale); }
+.plan-cost-label { font-size: 12px; color: var(--mid); }
+.plan-cost-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--forest);
+  font-weight: 600;
+}
+.plan-card.plan-b .plan-cost-value { color: var(--earth); }
+.plan-card.plan-c .plan-cost-value { color: var(--steel); }
+
+/* SIZE DIAGRAM */
+.size-diagram {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.size-diagram-title { font-size: 13px; font-weight: 500; margin-bottom: 16px; color: var(--mid); }
+.site-map {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+th {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 400;
+  font-size: 12px;
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: rgba(0,0,0,.02); }
+.td-right { text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 15px; }
+.td-total { font-weight: 500; background: var(--earth-pale) !important; }
+
+/* FINANCIALS */
+.fin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media(max-width:600px) { .fin-grid { grid-template-columns: 1fr; } }
+
+.fin-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.fin-card-label { font-size: 11px; color: var(--mid); letter-spacing: .1em; margin-bottom: 6px; }
+.fin-card-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--ink);
+}
+.fin-card-unit { font-size: 13px; color: var(--mid); margin-left: 4px; }
+.fin-card-note { font-size: 12px; color: var(--forest); margin-top: 4px; }
+.fin-card.positive .fin-card-value { color: var(--forest); }
+.fin-card.negative .fin-card-value { color: var(--rust); }
+.fin-card.neutral .fin-card-value { color: var(--earth); }
+
+/* CHART BAR */
+.bar-chart { margin: 20px 0; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.bar-label { min-width: 130px; color: var(--mid); }
+.bar-track {
+  flex: 1;
+  height: 20px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 11px;
+  color: white;
+  font-weight: 400;
+  white-space: nowrap;
+  transition: width 1s ease;
+}
+.bar-income { background: var(--forest); }
+.bar-cost { background: var(--rust); }
+.bar-profit { background: var(--earth); }
+.bar-value { min-width: 70px; text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 14px; }
+
+/* ALERT */
+.alert {
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 13px;
+  margin: 16px 0;
+  display: flex;
+  gap: 12px;
+  line-height: 1.6;
+}
+.alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.alert.warning { background: var(--earth-pale); border: 1px solid rgba(201,168,76,.4); color: #6b520f; }
+.alert.info { background: var(--forest-pale); border: 1px solid rgba(61,92,58,.3); color: #2a4028; }
+.alert.caution { background: var(--rust-pale); border: 1px solid rgba(160,68,42,.3); color: #7a2a14; }
+
+/* TOGGLE SELECTOR */
+.plan-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.plan-btn {
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300;
+  color: var(--ink);
+}
+.plan-btn.active { background: var(--forest); border-color: var(--forest); color: white; }
+.plan-btn.plan-b-btn.active { background: var(--earth); border-color: var(--earth); }
+.plan-btn.plan-c-btn.active { background: var(--steel); border-color: var(--steel); }
+
+.fin-plan { display: none; }
+.fin-plan.active { display: block; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+/* STEP LIST */
+.step-list { counter-reset: step; }
+.step-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.step-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-content h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.step-content p { font-size: 13px; color: var(--mid); }
+
+/* LOCATION INFO */
+.location-card {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media(max-width:600px) { .location-card { grid-template-columns: 1fr; } }
+.loc-item-label { font-size: 11px; color: rgba(247,243,237,.5); letter-spacing: .1em; margin-bottom: 4px; }
+.loc-item-value { font-size: 14px; line-height: 1.5; }
+
+/* PRINT */
+@media print {
+  .nav-tabs { display: none; }
+  .section-page { display: block !important; page-break-before: always; }
+  .section-page:first-child { page-break-before: auto; }
+}
+
+@media(max-width:640px) {
+  .cover { padding: 40px 24px; }
+  main { padding: 28px 16px 60px; }
+  .card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="cover-label">PROPOSAL DOCUMENT — KIMURA CONSTRUCTION</p>
+  <h1 class="cover-title">カフェ・ワークショップ広場<br>建築計画 提案書</h1>
+  <p class="cover-sub">田中朝子様｜2026年5月 木村工務店作成</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">敷地所在地</span>
+      <span class="cover-meta-value">山梨県北杜市大泉町西井出<br>県道8号線沿い</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">建築予算</span>
+      <span class="cover-meta-value">1,000万円（税込）</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">コンセプト</span>
+      <span class="cover-meta-value">カフェ＋ワークショップ広場<br>テラス席12席・テイクアウト中心</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">検討建物形式</span>
+      <span class="cover-meta-value">木造小屋 / コンテナハウス</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showPage('p1',this)">① 敷地・条件</div>
+  <div class="nav-tab" onclick="showPage('p2',this)">② 規模算定</div>
+  <div class="nav-tab" onclick="showPage('p3',this)">③ 3つの提案プラン</div>
+  <div class="nav-tab" onclick="showPage('p4',this)">④ 予算配分</div>
+  <div class="nav-tab" onclick="showPage('p5',this)">⑤ 収支計画</div>
+  <div class="nav-tab" onclick="showPage('p6',this)">⑥ 次のステップ</div>
+</div>
+
+<main>
+
+<!-- PAGE 1: 敷地・条件 -->
+<div class="section-page active" id="p1">
+  <h2 class="page-title">敷地・立地条件の整理</h2>
+  <p class="page-sub">ヒアリング内容と敷地条件から、計画の前提を整理します。</p>
+
+  <div class="location-card">
+    <div>
+      <p class="loc-item-label">所在地</p>
+      <p class="loc-item-value">山梨県北杜市大泉町西井出<br>県道8号線沿い<br>（とんかつ双葉向かい）</p>
+    </div>
+    <div>
+      <p class="loc-item-label">立地特性</p>
+      <p class="loc-item-value">八ヶ岳南麓・標高約1,000m<br>観光・別荘地エリア<br>県道沿いで視認性◎</p>
+    </div>
+    <div>
+      <p class="loc-item-label">気候条件</p>
+      <p class="loc-item-value">冬：最低気温−10℃以下<br>夏：涼しく快適（高原気候）<br>積雪：年数回程度</p>
+    </div>
+    <div>
+      <p class="loc-item-label">インフラ</p>
+      <p class="loc-item-value">県道からの上下水引込必要<br>県道掘削・復旧費用発生<br>（予算の約15%見込み）</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title"><span class="card-title-icon icon-forest">📋</span>ヒアリング回答サマリー</h3>
+    <table>
+      <tr><th>項目</th><th>田中様のご回答</th><th>計画への影響</th></tr>
+      <tr><td>コンセプト</td><td>開放感・眺望重視</td><td>ガラス面多め・テラス重視の設計</td></tr>
+      <tr><td>ターゲット</td><td>地元・観光客・別荘オーナー</td><td>幅広い客層→駐車場・わかりやすい外観</td></tr>
+      <tr><td>営業形態</td><td>テイクアウト中心</td><td>厨房は最小限でOK・回転率重視</td></tr>
+      <tr><td>席数</td><td>テラス席12席</td><td>屋内は小さく・屋外空間を重視</td></tr>
+      <tr><td>特記事項</td><td>ワークショップもできる広場全体</td><td>多目的スペース・広場整備が重要</td></tr>
+      <tr><td>駐車場</td><td>4〜6台</td><td>外構工事に一定費用が必要</td></tr>
+      <tr><td>工期</td><td>柔軟</td><td>申請〜完成まで9〜12ヶ月想定</td></tr>
+    </table>
+  </div>
+
+  <div class="alert info">
+    <span class="alert-icon">🏔</span>
+    <span><strong>北杜市大泉・県道8号線沿いの強み：</strong>清里・野辺山方面からの通過交通が多く、別荘・観光客の需要が見込めます。とんかつ双葉さんの向かいという立地は既に飲食集積地として認知されており、相乗効果が期待できます。</span>
+  </div>
+
+  <div class="alert warning">
+    <span class="alert-icon">⚠️</span>
+    <span><strong>冬季営業について：</strong>標高約1,000mの北杜市大泉は冬が厳しいエリアです。テラス席のみの場合、12〜3月の売上が大幅に落ちる可能性があります。屋内スペースの確保か、冬季休業を前提とした収支計画をおすすめします。</span>
+  </div>
+</div>
+
+<!-- PAGE 2: 規模算定 -->
+<div class="section-page" id="p2">
+  <h2 class="page-title">建物規模の算定</h2>
+  <p class="page-sub">テラス席12席・ワークショップ広場・テイクアウト業態から必要面積を算定します。</p>
+
+  <div class="card">
+    <h3 class="card-title"><span class="card-title-icon icon-forest">📐</span>必要面積の積み上げ</h3>
+    <table>
+      <tr><th>スペース</th><th>算定根拠</th><th style="text-align:right">面積</th></tr>
+      <tr>
+        <td><strong>テイクアウトカウンター</strong></td>
+        <td>コーヒーマシン・作業台・レジ</td>
+        <td class="td-right">8〜10㎡</td>
+      </tr>
+      <tr>
+        <td><strong>バックヤード・ストック</strong></td>
+        <td>食材保管・業務用冷蔵庫</td>
+        <td class="td-right">4〜6㎡</td>
+      </tr>
+      <tr>
+        <td><strong>トイレ</strong></td>
+        <td>保健所基準（客用1室以上）</td>
+        <td class="td-right">3〜4㎡</td>
+      </tr>
+      <tr>
+        <td><strong>屋内合計（小屋・建物）</strong></td>
+        <td>カウンター＋バック＋トイレ</td>
+        <td class="td-right" style="color:var(--forest);font-weight:500">約20〜25㎡</td>
+      </tr>
+      <tr><td colspan="3" style="background:var(--border);height:1px;padding:0"></td></tr>
+      <tr>
+        <td><strong>テラス席（12席）</strong></td>
+        <td>1.5㎡×12席</td>
+        <td class="td-right">約18㎡</td>
+      </tr>
+      <tr>
+        <td><strong>ワークショップ広場</strong></td>
+        <td>20〜30名想定・可動式テーブル</td>
+        <td class="td-right">40〜60㎡</td>
+      </tr>
+      <tr>
+        <td><strong>アプローチ・通路</strong></td>
+        <td>動線・植栽スペース</td>
+        <td class="td-right">30〜40㎡</td>
+      </tr>
+      <tr>
+        <td><strong>駐車場（4〜6台）</strong></td>
+        <td>1台あたり15㎡</td>
+        <td class="td-right">60〜90㎡</td>
+      </tr>
+      <tr>
+        <td class="td-total"><strong>敷地必要面積（概算）</strong></td>
+        <td class="td-total">屋内＋屋外全体</td>
+        <td class="td-right td-total"><strong>約170〜235㎡</strong></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title"><span class="card-title-icon icon-earth">🏗</span>コンテナハウスのサイズ参考</h3>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:14px">田中様がご参考にされている画像から、コンテナ活用も有力な選択肢です。</p>
+    <table>
+      <tr><th>コンテナサイズ</th><th>外寸（長×幅）</th><th>床面積</th><th>活用イメージ</th></tr>
+      <tr>
+        <td>20フィート（1本）</td>
+        <td>6.1m × 2.4m</td>
+        <td>約14.6㎡</td>
+        <td>テイクアウト専用カフェ（狭い）</td>
+      </tr>
+      <tr>
+        <td>40フィート（1本）</td>
+        <td>12.2m × 2.4m</td>
+        <td>約29.3㎡</td>
+        <td>カウンター＋バック＋トイレ◎</td>
+      </tr>
+      <tr>
+        <td>20フィート×2本並列</td>
+        <td>6.1m × 4.8m</td>
+        <td>約29.3㎡</td>
+        <td>広がり感あり・開口部設けやすい</td>
+      </tr>
+      <tr>
+        <td><strong>40フィート（推奨）</strong></td>
+        <td><strong>12.2m × 2.4m</strong></td>
+        <td><strong>約30㎡</strong></td>
+        <td><strong>今回の計画に最適なサイズ</strong></td>
+      </tr>
+    </table>
+    <div class="alert info" style="margin-top:14px">
+      <span class="alert-icon">💡</span>
+      <span>40フィートコンテナ1本が今回の屋内スペース（20〜25㎡必要）にほぼピッタリです。前面をガラス張り・開口部を大きく取ることでお客様のイメージ画像のような開放感が実現できます。</span>
+    </div>
+  </div>
+
+  <!-- SVG Site Plan Diagram -->
+  <div class="size-diagram">
+    <p class="size-diagram-title">敷地レイアウト イメージ図（概念図）</p>
+    <svg viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;display:block;margin:0 auto">
+      <!-- Road -->
+      <rect x="0" y="330" width="580" height="50" fill="#c8c0b4"/>
+      <text x="290" y="360" text-anchor="middle" font-size="12" fill="#6a6058" font-family="sans-serif">県道8号線</text>
+      <line x1="0" y1="340" x2="580" y2="340" stroke="white" stroke-width="2" stroke-dasharray="20,10"/>
+
+      <!-- Site boundary -->
+      <rect x="30" y="20" width="520" height="300" fill="#e8ede4" stroke="#6b8f67" stroke-width="2" stroke-dasharray="6,3" rx="4"/>
+      <text x="45" y="38" font-size="11" fill="#3d5c3a" font-family="sans-serif">敷地（概念図）</text>
+
+      <!-- Container/Building -->
+      <rect x="60" y="40" width="200" height="70" fill="#3d5c3a" rx="4"/>
+      <text x="160" y="72" text-anchor="middle" font-size="12" fill="white" font-family="sans-serif" font-weight="bold">カフェ棟</text>
+      <text x="160" y="88" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.7)" font-family="sans-serif">約20〜30㎡</text>
+      <!-- Glass front indication -->
+      <rect x="60" y="108" width="200" height="6" fill="#a8d4f5" opacity=".8" rx="2"/>
+      <text x="160" y="120" text-anchor="middle" font-size="9" fill="#4a6272" font-family="sans-serif">ガラス開口・テラス側</text>
+
+      <!-- Terrace -->
+      <rect x="60" y="130" width="200" height="70" fill="#c9a84c" opacity=".3" stroke="#c9a84c" stroke-width="1.5" rx="4"/>
+      <text x="160" y="162" text-anchor="middle" font-size="12" fill="#8b6914" font-family="sans-serif">テラス席</text>
+      <text x="160" y="178" text-anchor="middle" font-size="10" fill="#8b6914" font-family="sans-serif">12席 約18㎡</text>
+
+      <!-- Workshop Area -->
+      <rect x="290" y="40" width="230" height="180" fill="#dde6ec" stroke="#4a6272" stroke-width="1.5" stroke-dasharray="4,2" rx="4"/>
+      <text x="405" y="120" text-anchor="middle" font-size="13" fill="#2d4a5a" font-family="sans-serif">ワークショップ</text>
+      <text x="405" y="138" text-anchor="middle" font-size="13" fill="#2d4a5a" font-family="sans-serif">広場</text>
+      <text x="405" y="158" text-anchor="middle" font-size="10" fill="#4a6272" font-family="sans-serif">40〜60㎡</text>
+      <!-- Workshop chairs hint -->
+      <circle cx="330" cy="90" r="6" fill="#4a6272" opacity=".4"/>
+      <circle cx="355" cy="90" r="6" fill="#4a6272" opacity=".4"/>
+      <circle cx="380" cy="90" r="6" fill="#4a6272" opacity=".4"/>
+      <circle cx="405" cy="90" r="6" fill="#4a6272" opacity=".4"/>
+      <circle cx="430" cy="90" r="6" fill="#4a6272" opacity=".4"/>
+
+      <!-- Parking -->
+      <rect x="30" y="235" width="500" height="75" fill="#d8d0c4" stroke="#9a9088" stroke-width="1" rx="4"/>
+      <text x="280" y="270" text-anchor="middle" font-size="12" fill="#5a5248" font-family="sans-serif">駐車場 4〜6台</text>
+      <text x="280" y="288" text-anchor="middle" font-size="10" fill="#7a7168" font-family="sans-serif">60〜90㎡</text>
+      <!-- Parking lines -->
+      <line x1="110" y1="235" x2="110" y2="310" stroke="#bab2a8" stroke-width="1"/>
+      <line x1="192" y1="235" x2="192" y2="310" stroke="#bab2a8" stroke-width="1"/>
+      <line x1="274" y1="235" x2="274" y2="310" stroke="#bab2a8" stroke-width="1"/>
+      <line x1="356" y1="235" x2="356" y2="310" stroke="#bab2a8" stroke-width="1"/>
+      <line x1="438" y1="235" x2="438" y2="310" stroke="#bab2a8" stroke-width="1"/>
+
+      <!-- Entrance arrow -->
+      <path d="M280 310 L280 332" stroke="#3d5c3a" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#3d5c3a"/>
+        </marker>
+      </defs>
+      <text x="295" y="326" font-size="10" fill="#3d5c3a" font-family="sans-serif">入口</text>
+
+      <!-- Scale indicator -->
+      <line x1="460" y1="20" x2="530" y2="20" stroke="#9a9088" stroke-width="1"/>
+      <line x1="460" y1="16" x2="460" y2="24" stroke="#9a9088" stroke-width="1"/>
+      <line x1="530" y1="16" x2="530" y2="24" stroke="#9a9088" stroke-width="1"/>
+      <text x="495" y="15" text-anchor="middle" font-size="9" fill="#9a9088" font-family="sans-serif">概念図（縮尺不同）</text>
+    </svg>
+  </div>
+</div>
+
+<!-- PAGE 3: 3プラン -->
+<div class="section-page" id="p3">
+  <h2 class="page-title">3つの提案プラン</h2>
+  <p class="page-sub">建物形式・規模・コストの異なる3案をご提案します。ご予算と優先順位に応じてお選びください。</p>
+
+  <div class="plan-grid">
+    <!-- PLAN A -->
+    <div class="plan-card plan-a recommended">
+      <div class="plan-card-header">
+        <span class="plan-badge">おすすめ</span>
+        <p class="plan-name">PLAN A</p>
+        <p class="plan-title">木造小屋カフェ＋<br>広場整備</p>
+      </div>
+      <div class="plan-body">
+        <div class="plan-spec"><span class="plan-spec-label">建物形式</span><span class="plan-spec-value">木造平屋</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">建築面積</span><span class="plan-spec-value">約25㎡（7.5坪）</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">テラス席</span><span class="plan-spec-value">12席</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">広場</span><span class="plan-spec-value">約50㎡</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">特徴</span><span class="plan-spec-value">木村工務店らしい<br>自然素材・職人仕事</span></div>
+        <div class="plan-cost">
+          <span class="plan-cost-label">概算費用</span>
+          <span class="plan-cost-value">950万円</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN B -->
+    <div class="plan-card plan-b">
+      <div class="plan-card-header">
+        <span class="plan-badge">コスト重視</span>
+        <p class="plan-name">PLAN B</p>
+        <p class="plan-title">コンテナハウス<br>カフェ＋広場</p>
+      </div>
+      <div class="plan-body">
+        <div class="plan-spec"><span class="plan-spec-label">建物形式</span><span class="plan-spec-value">40ftコンテナ改装</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">建築面積</span><span class="plan-spec-value">約30㎡（9坪）</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">テラス席</span><span class="plan-spec-value">12席</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">広場</span><span class="plan-spec-value">約60㎡</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">特徴</span><span class="plan-spec-value">工期短・インパクト大<br>SNS映えする外観</span></div>
+        <div class="plan-cost">
+          <span class="plan-cost-label">概算費用</span>
+          <span class="plan-cost-value">850万円</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN C -->
+    <div class="plan-card plan-c">
+      <div class="plan-card-header">
+        <span class="plan-badge">拡張性重視</span>
+        <p class="plan-name">PLAN C</p>
+        <p class="plan-title">木造小屋＋<br>コンテナ複合</p>
+      </div>
+      <div class="plan-body">
+        <div class="plan-spec"><span class="plan-spec-label">建物形式</span><span class="plan-spec-value">木造＋コンテナ併設</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">建築面積</span><span class="plan-spec-value">約40㎡（12坪）</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">テラス席</span><span class="plan-spec-value">12席</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">広場</span><span class="plan-spec-value">約50㎡</span></div>
+        <div class="plan-spec"><span class="plan-spec-label">特徴</span><span class="plan-spec-value">将来の増築しやすい<br>段階的投資が可能</span></div>
+        <div class="plan-cost">
+          <span class="plan-cost-label">概算費用</span>
+          <span class="plan-cost-value">1,050万円</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title"><span class="card-title-icon icon-forest">🌿</span>プランA 詳細（木造小屋カフェ）— おすすめ</h3>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:16px">木村工務店の強みである自然素材・職人仕事を最大限活かしたプランです。北杜市の景観にも馴染み、長期的な資産価値が高い選択です。</p>
+    <table>
+      <tr><th>部位</th><th>仕様</th></tr>
+      <tr><td>構造</td><td>木造軸組工法（ガルバリウム鋼板屋根・片流れまたは切妻）</td></tr>
+      <tr><td>外壁</td><td>杉板張り（縦張り）＋ガルバリウム鋼板部分使用</td></tr>
+      <tr><td>開口部</td><td>前面大開口（アルミ木複合サッシ）・折れ戸または引き戸</td></tr>
+      <tr><td>内装</td><td>無垢材フローリング・漆喰壁・造作カウンター</td></tr>
+      <tr><td>テラス</td><td>ウッドデッキ（ハードウッドまたは国産杉）</td></tr>
+      <tr><td>広場</td><td>砕石敷き＋芝生＋可動式テーブル・ベンチ設置</td></tr>
+    </table>
+    <div class="alert info" style="margin-top:14px">
+      <span class="alert-icon">✅</span>
+      <span>田中様のイメージ画像①（ガラス張り木製フレームカフェ）や画像③（Japandi Hygge小屋）のような雰囲気に近い仕上がりが期待できます。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title"><span class="card-title-icon icon-earth">📦</span>プランB 詳細（コンテナハウス）</h3>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:16px">田中様のイメージ画像にも多く含まれていたコンテナ活用プランです。工場製作で工期が短く、インパクトある外観でSNS集客が期待できます。</p>
+    <table>
+      <tr><th>項目</th><th>内容</th></tr>
+      <tr><td>コンテナ</td><td>40フィートコンテナ（中古改造）×1本</td></tr>
+      <tr><td>改装内容</td><td>前面ガラス張り・開口部設置・断熱材充填・内装仕上げ</td></tr>
+      <tr><td>外観</td><td>外壁塗装（白・黒・テラコッタなどお好みで）</td></tr>
+      <tr><td>メリット</td><td>工期2〜3ヶ月短縮・本体工事費を抑えやすい</td></tr>
+      <tr><td>注意点</td><td>建築確認申請が必要・断熱性能確保に別途費用・北杜の冬に対応要</td></tr>
+    </table>
+    <div class="alert warning" style="margin-top:14px">
+      <span class="alert-icon">⚠️</span>
+      <span>コンテナハウスは建築確認申請が必要です。また北杜市の冬（−10℃以下）に対応するための断熱工事は必須で、追加費用が発生します。プランBでもしっかり断熱を確保したコストを計上しています。</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: 予算配分 -->
+<div class="section-page" id="p4">
+  <h2 class="page-title">予算配分（詳細）</h2>
+  <p class="page-sub">各プランの予算内訳です。1,000万円に対する充足度もご確認ください。</p>
+
+  <div class="plan-selector">
+    <button class="plan-btn active" onclick="showBudget('ba',this)">プランA（木造小屋）</button>
+    <button class="plan-btn plan-b-btn" onclick="showBudget('bb',this)">プランB（コンテナ）</button>
+    <button class="plan-btn plan-c-btn" onclick="showBudget('bc',this)">プランC（複合）</button>
+  </div>
+
+  <!-- Budget A -->
+  <div class="fin-plan active" id="ba">
+    <div class="card">
+      <h3 class="card-title"><span class="card-title-icon icon-forest">🌿</span>プランA 予算配分（木造小屋）— 合計950万円</h3>
+      <table>
+        <tr><th>工事項目</th><th>内容</th><th style="text-align:right">金額（万円）</th></tr>
+        <tr><td>本体工事（木造小屋・25㎡）</td><td>構造・屋根・外壁・開口部</td><td class="td-right">350</td></tr>
+        <tr><td>内装・建具工事</td><td>無垢フローリング・漆喰・造作カウンター</td><td class="td-right">120</td></tr>
+        <tr><td>設備工事</td><td>厨房（テイクアウト用）・トイレ・電気</td><td class="td-right">100</td></tr>
+        <tr><td>テラス・デッキ工事</td><td>ウッドデッキ（12席分）</td><td class="td-right">80</td></tr>
+        <tr><td>広場整備</td><td>砕石・芝・可動テーブル・ベンチ</td><td class="td-right">80</td></tr>
+        <tr><td>上下水引込・インフラ</td><td>県道掘削・配管取り出し</td><td class="td-right">140</td></tr>
+        <tr><td>外構・駐車場・看板</td><td>舗装・植栽・県道沿い看板</td><td class="td-right">80</td></tr>
+        <tr><td>設計・申請・諸経費</td><td>設計料・確認申請・道路占用許可</td><td class="td-right">——</td></tr>
+        <tr><td colspan="2" class="td-total"><strong>合計</strong></td><td class="td-right td-total"><strong>950万円</strong></td></tr>
+        <tr><td colspan="2" style="color:var(--forest);font-size:12px">予算（1,000万円）との差額</td><td class="td-right" style="color:var(--forest);font-family:'Cormorant Garamond',serif;font-size:15px">＋50万円の余裕</td></tr>
+      </table>
+      <div class="alert info" style="margin-top:14px">
+        <span class="alert-icon">✅</span>
+        <span>プランAは予算1,000万円内に収まります。50万円の余裕を予備費として確保することで、想定外の費用にも対応できます。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget B -->
+  <div class="fin-plan" id="bb">
+    <div class="card">
+      <h3 class="card-title"><span class="card-title-icon icon-earth">📦</span>プランB 予算配分（コンテナ）— 合計850万円</h3>
+      <table>
+        <tr><th>工事項目</th><th>内容</th><th style="text-align:right">金額（万円）</th></tr>
+        <tr><td>コンテナ本体（40ft中古）</td><td>購入・輸送・基礎設置</td><td class="td-right">120</td></tr>
+        <tr><td>コンテナ改装工事</td><td>開口部・断熱・内装・電気</td><td class="td-right">200</td></tr>
+        <tr><td>設備工事</td><td>厨房・トイレ・給排水</td><td class="td-right">100</td></tr>
+        <tr><td>テラス・デッキ工事</td><td>前面デッキ（12席分）</td><td class="td-right">70</td></tr>
+        <tr><td>広場整備</td><td>砕石・芝・可動テーブル・ベンチ</td><td class="td-right">80</td></tr>
+        <tr><td>上下水引込・インフラ</td><td>県道掘削・配管取り出し</td><td class="td-right">140</td></tr>
+        <tr><td>外構・駐車場・看板</td><td>舗装・植栽・県道沿い看板</td><td class="td-right">80</td></tr>
+        <tr><td>設計・申請・諸経費</td><td>確認申請・道路占用許可</td><td class="td-right">60</td></tr>
+        <tr><td colspan="2" class="td-total"><strong>合計</strong></td><td class="td-right td-total"><strong>850万円</strong></td></tr>
+        <tr><td colspan="2" style="color:var(--forest);font-size:12px">予算（1,000万円）との差額</td><td class="td-right" style="color:var(--forest);font-family:'Cormorant Garamond',serif;font-size:15px">＋150万円の余裕</td></tr>
+      </table>
+      <div class="alert info" style="margin-top:14px">
+        <span class="alert-icon">✅</span>
+        <span>プランBは最もコストを抑えられます。150万円の余裕をワークショップ設備の充実・什器購入・開業準備費に充てることができます。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget C -->
+  <div class="fin-plan" id="bc">
+    <div class="card">
+      <h3 class="card-title"><span class="card-title-icon icon-steel">🏗</span>プランC 予算配分（木造＋コンテナ複合）— 合計1,050万円</h3>
+      <table>
+        <tr><th>工事項目</th><th>内容</th><th style="text-align:right">金額（万円）</th></tr>
+        <tr><td>木造小屋工事（15㎡）</td><td>カフェ・カウンター棟</td><td class="td-right">250</td></tr>
+        <tr><td>コンテナ設置（20ft）</td><td>ワークショップ棟</td><td class="td-right">150</td></tr>
+        <tr><td>内装・建具工事</td><td>両棟内装仕上げ</td><td class="td-right">130</td></tr>
+        <tr><td>設備工事</td><td>厨房・トイレ・電気・給排水</td><td class="td-right">110</td></tr>
+        <tr><td>テラス・デッキ工事</td><td>両棟接続デッキ・12席</td><td class="td-right">80</td></tr>
+        <tr><td>上下水引込・インフラ</td><td>県道掘削・配管取り出し</td><td class="td-right">140</td></tr>
+        <tr><td>外構・駐車場・看板</td><td>舗装・植栽・看板</td><td class="td-right">80</td></tr>
+        <tr><td>設計・申請・諸経費</td><td>設計料・各種申請</td><td class="td-right">110</td></tr>
+        <tr><td colspan="2" class="td-total"><strong>合計</strong></td><td class="td-right td-total"><strong>1,050万円</strong></td></tr>
+        <tr><td colspan="2" style="color:var(--rust);font-size:12px">予算（1,000万円）との差額</td><td class="td-right" style="color:var(--rust);font-family:'Cormorant Garamond',serif;font-size:15px">△50万円 超過</td></tr>
+      </table>
+      <div class="alert caution" style="margin-top:14px">
+        <span class="alert-icon">⚠️</span>
+        <span>プランCは予算を50万円超過します。広場整備を第2期工事に分けるか、コンテナを20ftに変更することで予算内に収めることも可能です。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: 収支計画 -->
+<div class="section-page" id="p5">
+  <h2 class="page-title">営業収支計画（試算）</h2>
+  <p class="page-sub">テラス席12席・テイクアウト中心・北杜市大泉エリアの条件で試算しています。</p>
+
+  <div class="alert warning">
+    <span class="alert-icon">📊</span>
+    <span>以下はあくまで試算です。実際の収支は営業内容・価格設定・集客力によって大きく異なります。開業前に金融機関や中小企業診断士への相談もお勧めします。</span>
+  </div>
+
+  <div class="plan-selector" style="margin-top:20px">
+    <button class="plan-btn active" onclick="showFin('fa',this)">通常シナリオ</button>
+    <button class="plan-btn plan-b-btn" onclick="showFin('fb',this)">控えめシナリオ</button>
+    <button class="plan-btn plan-c-btn" onclick="showFin('fc',this)">好調シナリオ</button>
+  </div>
+
+  <!-- 前提条件 -->
+  <div class="card" style="margin-bottom:20px">
+    <h3 class="card-title"><span class="card-title-icon icon-forest">📋</span>収支試算の前提条件</h3>
+    <table>
+      <tr><th>項目</th><th>設定値</th><th>根拠・備考</th></tr>
+      <tr><td>営業日数</td><td>年間240日</td><td>週5日・夏季繁忙・冬季縮小営業想定</td></tr>
+      <tr><td>客単価</td><td>700円</td><td>ドリンク500円＋フード200円平均</td></tr>
+      <tr><td>ワークショップ参加費</td><td>3,000円/人</td><td>月2回開催・15名定員想定</td></tr>
+      <tr><td>繁忙期（5〜10月）</td><td>1日40〜60人</td><td>観光・別荘客でにぎわう時期</td></tr>
+      <tr><td>閑散期（11〜4月）</td><td>1日15〜25人</td><td>地元客・テレワーク客中心</td></tr>
+      <tr><td>人件費</td><td>オーナー1名＋パート1名</td><td>繁忙期はパート追加</td></tr>
+    </table>
+  </div>
+
+  <!-- 通常シナリオ -->
+  <div class="fin-plan active" id="fa">
+    <div class="fin-grid">
+      <div class="fin-card positive">
+        <p class="fin-card-label">年間売上（カフェ）</p>
+        <p><span class="fin-card-value">672</span><span class="fin-card-unit">万円</span></p>
+        <p class="fin-card-note">日商280円×240日</p>
+      </div>
+      <div class="fin-card positive">
+        <p class="fin-card-label">年間売上（ワークショップ）</p>
+        <p><span class="fin-card-value">108</span><span class="fin-card-unit">万円</span></p>
+        <p class="fin-card-note">3,000円×15名×月2回×12ヶ月</p>
+      </div>
+      <div class="fin-card neutral">
+        <p class="fin-card-label">年間売上合計</p>
+        <p><span class="fin-card-value">780</span><span class="fin-card-unit">万円</span></p>
+        <p class="fin-card-note">月平均 約65万円</p>
+      </div>
+      <div class="fin-card negative">
+        <p class="fin-card-label">年間経費合計</p>
+        <p><span class="fin-card-value">590</span><span class="fin-card-unit">万円</span></p>
+        <p class="fin-card-note">下記明細参照</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><span class="card-title-icon icon-rust">📉</span>経費内訳（年間）</h3>
+      <table>
+        <tr><th>経費項目</th><th style="text-align:right">年間（万円）</th><th>備考</th></tr>
+        <tr><td>仕入・原材料費</td><td class="td-right">156</td><td>売上の20%（ドリンク・フード材料）</td></tr>
+        <tr><td>人件費（パート）</td><td class="td-right">180</td><td>時給1,200円×6h×週4日×年間</td></tr>
+        <tr><td>光熱費</td><td class="td-right">60</td><td>電気・ガス（夏の冷蔵・冬の暖房）</td></tr>
+        <tr><td>家賃・地代</td><td class="td-right">0</td><td>自己所有土地想定</td></tr>
+        <tr><td>設備維持・消耗品</td><td class="td-right">36</td><td>厨房機器・雑費</td></tr>
+        <tr><td>広告・SNS運用</td><td class="td-right">24</td><td>Instagram・Google広告など</td></tr>
+        <tr><td>保険・租税公課</td><td class="td-right">30</td><td>火災保険・事業税等</td></tr>
+        <tr><td>借入返済（もし融資なら）</td><td class="td-right">60</td><td>500万円・10年・1%想定</td></tr>
+        <tr><td>予備費・雑費</td><td class="td-right">44</td><td></td></tr>
+        <tr><td class="td-total"><strong>経費合計</strong></td><td class="td-right td-total"><strong>590</strong></td><td class="td-total"></td></tr>
+      </table>
+    </div>
+
+    <div class="fin-grid" style="margin-top:20px">
+      <div class="fin-card positive">
+        <p class="fin-card-label">年間営業利益</p>
+        <p><span class="fin-card-value">190</span><span class="fin-card-unit">万円</span></p>
+        <p class="fin-card-note">利益率 約24%</p>
+      </div>
+      <div class="fin-card neutral">
+        <p class="fin-card-label">月平均手取り（目安）</p>
+        <p><span class="fin-card-value">約16</span><span class="fin-card-unit">万円</span></p>
+        <p class="fin-card-note">オーナー収入として</p>
+      </div>
+    </div>
+
+    <div class="bar-chart">
+      <p style="font-size:12px;color:var(--mid);margin-bottom:12px">月別売上イメージ（季節変動）</p>
+      <div class="bar-row"><span class="bar-label">1月（閑散）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:30%">30万</div></div><span class="bar-value">30万円</span></div>
+      <div class="bar-row"><span class="bar-label">2月（閑散）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:30%">30万</div></div><span class="bar-value">30万円</span></div>
+      <div class="bar-row"><span class="bar-label">3月（回復）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:45%">45万</div></div><span class="bar-value">45万円</span></div>
+      <div class="bar-row"><span class="bar-label">4月（春）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:60%">60万</div></div><span class="bar-value">60万円</span></div>
+      <div class="bar-row"><span class="bar-label">5月（繁忙）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:90%">90万</div></div><span class="bar-value">90万円</span></div>
+      <div class="bar-row"><span class="bar-label">6月（繁忙）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:85%">85万</div></div><span class="bar-value">85万円</span></div>
+      <div class="bar-row"><span class="bar-label">7月（最繁忙）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:100%">100万</div></div><span class="bar-value">100万円</span></div>
+      <div class="bar-row"><span class="bar-label">8月（最繁忙）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:100%">100万</div></div><span class="bar-value">100万円</span></div>
+      <div class="bar-row"><span class="bar-label">9月（繁忙）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:80%">80万</div></div><span class="bar-value">80万円</span></div>
+      <div class="bar-row"><span class="bar-label">10月（秋）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:70%">70万</div></div><span class="bar-value">70万円</span></div>
+      <div class="bar-row"><span class="bar-label">11月（閑散）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:45%">45万</div></div><span class="bar-value">45万円</span></div>
+      <div class="bar-row"><span class="bar-label">12月（閑散）</span><div class="bar-track"><div class="bar-fill bar-income" style="width:35%">35万</div></div><span class="bar-value">35万円</span></div>
+    </div>
+  </div>
+
+  <!-- 控えめシナリオ -->
+  <div class="fin-plan" id="fb">
+    <div class="fin-grid">
+      <div class="fin-card neutral"><p class="fin-card-label">年間売上合計</p><p><span class="fin-card-value">550</span><span class="fin-card-unit">万円</span></p><p class="fin-card-note">来客数が想定の70%の場合</p></div>
+      <div class="fin-card negative"><p class="fin-card-label">年間経費合計</p><p><span class="fin-card-value">490</span><span class="fin-card-unit">万円</span></p><p class="fin-card-note">人件費を抑えた場合</p></div>
+      <div class="fin-card neutral"><p class="fin-card-label">年間営業利益</p><p><span class="fin-card-value">60</span><span class="fin-card-unit">万円</span></p><p class="fin-card-note">利益率 約11%</p></div>
+      <div class="fin-card neutral"><p class="fin-card-label">月平均手取り</p><p><span class="fin-card-value">約5</span><span class="fin-card-unit">万円</span></p><p class="fin-card-note">副業・兼業として</p></div>
+    </div>
+    <div class="alert caution">
+      <span class="alert-icon">⚠️</span>
+      <span>控えめシナリオでは専業として生活するには厳しい水準です。ワークショップの収益化・物販の追加・冬季の新サービス開発が重要になります。</span>
+    </div>
+  </div>
+
+  <!-- 好調シナリオ -->
+  <div class="fin-plan" id="fc">
+    <div class="fin-grid">
+      <div class="fin-card positive"><p class="fin-card-label">年間売上合計</p><p><span class="fin-card-value">1,050</span><span class="fin-card-unit">万円</span></p><p class="fin-card-note">繁忙期に1日70名・WS月4回開催</p></div>
+      <div class="fin-card negative"><p class="fin-card-label">年間経費合計</p><p><span class="fin-card-value">680</span><span class="fin-card-unit">万円</span></p><p class="fin-card-note">スタッフ増員含む</p></div>
+      <div class="fin-card positive"><p class="fin-card-label">年間営業利益</p><p><span class="fin-card-value">370</span><span class="fin-card-unit">万円</span></p><p class="fin-card-note">利益率 約35%</p></div>
+      <div class="fin-card positive"><p class="fin-card-label">月平均手取り</p><p><span class="fin-card-value">約31</span><span class="fin-card-unit">万円</span></p><p class="fin-card-note">専業として十分な水準</p></div>
+    </div>
+    <div class="alert info">
+      <span class="alert-icon">🌟</span>
+      <span>SNSでの発信・ワークショップのブランド化・季節限定メニューなどで好調シナリオは十分狙えます。北杜市エリアには感度の高い別荘オーナー層が多く、口コミ拡散力が高いエリアです。</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: 次のステップ -->
+<div class="section-page" id="p6">
+  <h2 class="page-title">次のステップ</h2>
+  <p class="page-sub">ここからのご提案の進め方です。</p>
+
+  <div class="card">
+    <h3 class="card-title"><span class="card-title-icon icon-forest">🗓</span>標準的なスケジュール（工期の目安）</h3>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>現地調査・測量（1〜2週間）</h4>
+          <p>敷地の正確な測量・地盤確認・インフラ位置確認。建築確認申請に必要な図面作成の準備。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>基本設計・お打ち合わせ（1〜2ヶ月）</h4>
+          <p>プランの絞り込み・間取り確定・外観デザイン決定。田中様のイメージ画像をもとに詳細をすり合わせ。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>建築確認申請・許可取得（1〜2ヶ月）</h4>
+          <p>建築確認申請・県道占用許可・保健所との事前協議。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>着工〜竣工（3〜5ヶ月）</h4>
+          <p>基礎工事・上下水引込・本体工事・内外装仕上げ・テラス・外構。プランBのコンテナは工期短縮可能。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>保健所検査・開業準備（1ヶ月）</h4>
+          <p>飲食店営業許可の取得・スタッフ研修・試運転営業・SNS開設・プレオープン。</p>
+        </div>
+      </div>
+    </div>
+    <div class="alert info" style="margin-top:8px">
+      <span class="alert-icon">📅</span>
+      <span>申請から開業まで<strong>約9〜12ヶ月</strong>が目安です。早めの着手をお勧めします。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title"><span class="card-title-icon icon-earth">❓</span>田中様にご確認したい事項</h3>
+    <table>
+      <tr><th>確認事項</th><th>重要度</th><th>理由</th></tr>
+      <tr><td>ワークショップの具体的な内容</td><td style="color:var(--earth);font-weight:500">重要</td><td>陶芸・木工なら設備・排水計画が変わる</td></tr>
+      <tr><td>冬季営業の方針</td><td style="color:var(--earth);font-weight:500">重要</td><td>通年なら屋内スペースと暖房設備が必要</td></tr>
+      <tr><td>自己資金・融資の有無</td><td style="color:var(--mid)">参考</td><td>収支計画・返済計画に影響</td></tr>
+      <tr><td>オーナー自身の関わり方</td><td style="color:var(--mid)">参考</td><td>専業か副業かで必要収益が変わる</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title"><span class="card-title-icon icon-steel">📞</span>木村工務店からのご提案</h3>
+    <p style="font-size:13px;line-height:1.9;color:var(--mid)">
+      田中様のご要望「建物単体ではなく広場全体を作りたい」というビジョンは、北杜市の豊かな自然環境と非常に相性が良いと考えます。<br><br>
+      まずは現地を一緒に見させていただき、土地の状況・眺望・敷地の広さを確認したうえで、より精度の高いご提案をさせていただけると幸いです。<br><br>
+      <strong>次のアクション：</strong>現地立会い・敷地確認のご日程をご調整いただけますでしょうか。
+    </p>
+  </div>
+</div>
+
+</main>
+
+<script>
+function showPage(id, tab) {
+  document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showBudget(id, btn) {
+  document.querySelectorAll('.fin-plan').forEach(p => p.classList.remove('active'));
+  btn.closest('.section-page').querySelectorAll('.plan-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showFin(id, btn) {
+  document.querySelectorAll('#p5 .fin-plan').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#p5 .plan-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
